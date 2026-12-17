@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1020">
+<title>CodeTrack — Programming Roadmap</title>
+<style>
+:root{--bg:#0b1020;--panel:#111a2e;--panel2:#17223a;--line:#263550;--text:#eef3ff;--muted:#9aa9c3;--accent:#8b9cff;--green:#55d6a2;--yellow:#f5c96a;--red:#ff8b8b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#17244a 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input{font:inherit}button{cursor:pointer}.app{max-width:1440px;margin:auto;min-height:100vh;display:grid;grid-template-columns:260px 1fr}
+aside{border-right:1px solid var(--line);padding:28px 18px;background:#0b1222cc;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:800;letter-spacing:-.5px;padding:0 10px 28px}.brandmark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#9ba8ff,#63dbbd);display:grid;place-items:center;color:#10182b;font-weight:900}
+.side-label{color:#71819f;font-size:11px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;padding:14px 10px 8px}
+.nav-category{color:#71819f;font-size:10px;font-weight:800;letter-spacing:1.15px;text-transform:uppercase;padding:15px 10px 5px}
+.nav-group{display:block}
+
+.nav{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;color:#b6c2d8;padding:10px;border-radius:10px;text-align:left;margin:2px 0}.nav:hover,.nav.active{background:#202e4c;color:white}.nav .emoji{width:22px;text-align:center}.nav .count{margin-left:auto;color:#8494b2;font-size:12px}
+.side-note{margin:26px 6px 0;padding:13px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:12px}
+main{padding:36px clamp(18px,4vw,58px);min-width:0}.topline{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:26px}.eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+h1{font-size:clamp(28px,4vw,42px);letter-spacing:-1.5px;margin:5px 0 4px}.sub{color:var(--muted);margin:0}.actions{display:flex;gap:9px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:9px 13px;border-radius:10px;font-weight:650}.btn:hover{border-color:#6275a5}.btn.primary{background:#8797ff;color:#0b1020;border-color:#8797ff}.btn.danger{color:#ffaaaa}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:24px 0}.stat{background:linear-gradient(145deg,#172440,#111a2e);border:1px solid var(--line);border-radius:15px;padding:17px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:27px;margin-top:4px;letter-spacing:-1px}
+.progress-wrap{height:7px;background:#26334d;border-radius:20px;overflow:hidden;margin-top:10px}.progress{height:100%;background:linear-gradient(90deg,#8294ff,#57d9b2);border-radius:20px;width:0;transition:width .25s}
+.toolbar{display:flex;gap:10px;align-items:center;margin:24px 0 16px;flex-wrap:wrap}.search{flex:1;min-width:180px;background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px 13px;outline:none}.search:focus{border-color:var(--accent)}
+.content-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 14px}.content-head h2{margin:0;font-size:22px}.muted{color:var(--muted);font-size:13px}
+.phase{background:#111a2e;border:1px solid var(--line);border-radius:14px;margin:12px 0;overflow:hidden}.phase-head{display:flex;align-items:center;gap:12px;padding:15px 17px;cursor:pointer;list-style:none}.phase-head::-webkit-details-marker{display:none}.phase-title{font-weight:750}
+.phase-check{appearance:none;width:19px;height:19px;flex:0 0 19px;border:1.5px solid #7f91ad;border-radius:6px;background:#0e1729;cursor:pointer;margin:0;position:relative}
+.phase-check:checked{background:#55d6a2;border-color:#55d6a2}
+.phase-check:checked:after{content:"✓";position:absolute;inset:0;text-align:center;line-height:17px;color:#082018;font-weight:900}
+.phase-check:focus-visible,.topic input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.phase-meta{margin-left:auto;color:var(--muted);font-size:12px}.chev{color:#8999b9;transition:transform .2s}details[open] .chev{transform:rotate(90deg)}
+.topic-list{padding:0 17px 12px}.topic{display:flex;align-items:flex-start;gap:12px;padding:10px 3px;border-top:1px solid #202c43}.topic input{appearance:none;flex:0 0 18px;width:18px;height:18px;border:1.5px solid #637391;border-radius:6px;margin:2px 0 0;cursor:pointer;background:#0e1729}.topic input:checked{background:var(--green);border-color:var(--green)}.topic input:checked:after{content:"✓";display:block;color:#082018;font-weight:900;text-align:center;line-height:16px}.topic label{flex:1;cursor:pointer}.topic.done label{color:#8292ad;text-decoration:line-through}.topic small{display:block;color:#7788a6;font-size:11px;margin-top:2px}
+.empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+.footer{color:#71819f;font-size:12px;margin:35px 0 10px;text-align:center}
+.toast{position:fixed;bottom:20px;right:20px;background:#1c2a43;border:1px solid #3b5276;padding:11px 15px;border-radius:10px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:800px){.app{grid-template-columns:1fr}aside{position:relative;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:15px}.brand{padding:0 8px 12px}.side-label,.side-note{display:none}.navlist{display:flex;overflow-x:auto;gap:5px}.nav{white-space:nowrap;width:auto;flex:0 0 auto}.nav .count{display:none}main{padding:24px 16px}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}.topline{align-items:flex-start;flex-direction:column}}
+@media(max-width:420px){.stats{grid-template-columns:1fr 1fr}.stat{padding:13px}.stat strong{font-size:22px}}
+</style>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand"><div class="brandmark">CT</div> CodeTrack</div>
+  <div class="side-label">Your roadmap</div>
+  <div class="navlist" id="navlist"></div>
+  <div class="side-note"><strong>Saved on this device</strong><br>Your checkmarks are stored in this browser using local storage. They are not shared with other people or devices.</div>
+</aside>
+<main>
+  <div class="topline">
+    <div><div class="eyebrow">Personal learning tracker</div><h1 id="pageTitle">Your programming journey</h1><p class="sub" id="pageSub">Build skills one topic at a time. Your progress saves automatically.</p></div>
+    <div class="actions"><button class="btn" id="exportBtn">Export progress</button><button class="btn" id="importBtn">Import</button><input id="importFile" type="file" accept="application/json" hidden></div>
+  </div>
+  <section class="stats">
+    <div class="stat"><small>Overall progress</small><strong id="overallPct">0%</strong><div class="progress-wrap"><div class="progress" id="overallBar"></div></div></div>
+    <div class="stat"><small>Topics completed</small><strong id="completedCount">0 / 0</strong><span class="muted">Across all roadmaps</span></div>
+    <div class="stat"><small>Current roadmap</small><strong id="languagePct">0%</strong><span class="muted" id="languageCount">0 topics completed</span></div>
+  </section>
+  <div class="content-head"><div><h2 id="roadmapTitle">All topics</h2><div class="muted" id="roadmapDesc">Choose a language from the sidebar.</div></div></div>
+  <div class="toolbar"><input class="search" id="search" placeholder="Search topics..." aria-label="Search topics"><button class="btn" id="expandBtn">Expand all</button><button class="btn" id="collapseBtn">Collapse all</button></div>
+  <div id="roadmap"></div>
+  <div class="footer">CodeTrack · Progress is saved automatically in this browser.</div>
+</main>
+</div>
+<div class="toast" id="toast">Saved</div>
+<script>
+const roadmaps = [
+ {id:"python",name:"Python",icon:"🐍",desc:"From Python basics to advanced programming and practical development.",phases:[
+ ["01 · Fundamentals",["What Python is and where it is used","Install Python and set up an editor","Run a Python file and use the interpreter","Variables and naming rules","Basic data types: int, float, str, bool, None","Type checking with type()","Type conversion and casting","Input and output: input(), print()","Arithmetic, comparison and logical operators","Assignment and membership operators","Comments and code indentation","String formatting and f-strings"]],
+ ["02 · Conditions and loops",["Boolean expressions","if statements","if-else statements","if-elif-else statements","Nested conditions","for loops","while loops","range()","break and continue","pass statement","Nested loops","Loop patterns and number patterns"]],
+ ["03 · Core data structures",["Strings and indexing","String slicing and methods","Lists and list methods","List indexing and slicing","Tuples","Sets and set operations","Dictionaries and dictionary methods","Nested lists and dictionaries","2D lists and matrix representation","Matrix traversal and basic operations","List, set and dictionary comprehensions"]],
+ ["04 · Functions",["Define and call functions","Parameters and arguments","Return values","Default and keyword arguments","Positional and keyword-only arguments","*args and **kwargs","Variable scope: local and global","Lambda functions","Recursion","Built-in functions: enumerate, zip, sorted"]],
+ ["05 · Problem solving and DSA",["Break problems into steps and pseudocode","Time and space complexity basics","Linear search","Binary search","Basic sorting algorithms","Two-pointer technique","Frequency counting with dictionaries","Prefix sums","Sliding window basics","Stacks and queues","Linked lists, trees and graphs (implementations)","Practice problems on arrays, strings and matrices"]],
+ ["06 · Object-oriented programming",["Classes and objects","__init__() and self","Instance and class attributes","Instance, class and static methods","Inheritance","Method overriding and polymorphism","Encapsulation","Abstraction","Composition","Dunder methods and operator overloading"]],
+ ["07 · Intermediate Python",["Modules and imports","Packages and project structure","Exceptions: try, except, else, finally","Raise custom exceptions","Read and write files","Work with JSON and CSV","Iterators and iterables","Generators and yield","Decorators","Regular expressions","Virtual environments and pip","Type hints and docstrings"]],
+ ["08 · Advanced Python",["Closures","Context managers and with","Dataclasses","Advanced typing","Concurrency concepts","Threading and multiprocessing","asyncio, async and await","Memory management and garbage collection","Profiling and performance basics","Python packaging"]],
+ ["09 · Tools and real-world development",["Git and GitHub workflow","Debugging with an IDE","Logging","Unit testing with unittest or pytest","HTTP requests and REST APIs","Database basics and SQLite","Environment variables and secrets","Build a command-line application","Build a backend API with Flask or FastAPI","Deploy a Python application"]]
+ ]},
+ {id:"javascript",name:"JavaScript",icon:"🟨",desc:"The language of the web, from fundamentals to browser and server-side development.",phases:[
+ ["01 · Fundamentals",["What JavaScript is and where it runs","Run JavaScript in a browser console","Variables: let, const and var","Primitive data types","Objects and reference types","typeof and type conversion","Truthy and falsy values","Arithmetic, comparison and logical operators","Equality: == vs ===","Template literals","Comments and debugging with console"]],
+ ["02 · Conditions and loops",["if statements","if-else and else-if","switch statements","Ternary operator","for loops","while loops","do-while loops","break and continue","Nested loops","for...of loops","for...in loops"]],
+ ["03 · Data structures",["Strings and string methods","Arrays and indexing","Array methods: push, pop, slice, splice","Objects and properties","Nested arrays and objects","Destructuring arrays and objects","Spread and rest syntax","Map and Set","WeakMap and WeakSet","Multidimensional arrays"]],
+ ["04 · Functions",["Function declarations","Function expressions","Arrow functions","Parameters and return values","Default parameters","Callbacks","Higher-order functions","Scope and lexical scope","Closures","Recursion","this keyword"]],
+ ["05 · Core JavaScript",["Hoisting","Execution context","Call stack","The this binding","Prototypes and prototype chain","Constructor functions","Classes and inheritance","Encapsulation and polymorphism","ES modules: import and export","Error objects and custom errors"]],
+ ["06 · Asynchronous JavaScript",["Synchronous vs asynchronous code","setTimeout and setInterval","Callbacks and callback patterns","Promises","Promise chaining","Promise.all, race and allSettled","async and await","try/catch with asynchronous code","Event loop and task queues","Fetch API and HTTP requests"]],
+ ["07 · Browser and DOM",["HTML DOM structure","Select elements with querySelector","Read and change text and attributes","Change styles and classes","Create, append and remove elements","Event listeners","Event bubbling and capturing","Event delegation","Forms and validation","LocalStorage and SessionStorage","Browser APIs"]],
+ ["08 · Advanced JavaScript",["Iterators and generators","Symbols","Regular expressions","Debouncing and throttling","Memory management and garbage collection","Performance optimisation","Web Workers","Security basics: XSS and safe DOM updates","Functional programming concepts"]],
+ ["09 · Development ecosystem",["npm and package.json","Vite and build tools","Git and GitHub","Linting and formatting","Testing with Vitest or Jest","Debugging browser applications","Environment variables","REST API integration","Build a browser application","Node.js fundamentals and backend APIs"]]
+ ]},
+ {id:"c",name:"C",icon:"🔷",desc:"Structured programming, memory, pointers and low-level fundamentals.",phases:[
+ ["01 · Getting started",["What C is and where it is used","Install a C compiler","Write, compile and run a C program","Structure of a C program","Header files and main()","Comments and escape sequences"]],
+ ["02 · Fundamentals",["Variables and constants","Data types and type modifiers","Input and output: printf and scanf","Format specifiers","Operators and precedence","Type conversion","if, if-else and switch"]],
+ ["03 · Loops and functions",["while loop","do-while loop","for loop","break and continue","Nested loops and patterns","Function declaration and definition","Parameters and return values","Call by value","Recursion","Storage classes"]],
+ ["04 · Arrays and strings",["One-dimensional arrays","Array traversal and searching","Two-dimensional arrays and matrices","Character arrays and strings","String library functions","Arrays passed to functions"]],
+ ["05 · Pointers and memory",["Addresses and pointers","Dereferencing","Pointer arithmetic","Pointers and arrays","Pointers to pointers","Pointers and functions","Dynamic memory: malloc, calloc, realloc, free","Memory leaks and dangling pointers"]],
+ ["06 · Structured programming",["Structures","Unions","Enumerations","typedef","Bitwise operators","File handling","Preprocessor directives and macros"]],
+ ["07 · Advanced C and practice",["Header files and multi-file programs","Command-line arguments","Function pointers","Data structures in C","Debugging with compiler warnings","Build projects using files and pointers"]]
+ ]},
+ {id:"cpp",name:"C++",icon:"⚙️",desc:"Modern C++, object-oriented programming, STL and systems fundamentals.",phases:[
+ ["01 · Fundamentals",["C++ setup and compilation","Basic program structure and namespaces","Variables, types and constants","Input and output streams","Operators and expressions","Conditions and switch","Loops and nested loops","Functions and parameter passing","Function overloading","References"]],
+ ["02 · Arrays, strings and pointers",["Arrays and multidimensional arrays","std::string and string operations","Pointers and pointer arithmetic","Dynamic memory basics","References vs pointers","Stack vs heap"]],
+ ["03 · Object-oriented programming",["Classes and objects","Constructors and destructors","Access specifiers","Encapsulation","Inheritance","Polymorphism and virtual functions","Abstraction and interfaces","Operator overloading","Copy constructor and assignment","Rule of three, five and zero"]],
+ ["04 · Modern C++",["auto and type inference","Range-based for loops","nullptr and enum class","Move semantics","Smart pointers","Lambda expressions","Exceptions","Templates and generic programming","Const correctness"]],
+ ["05 · STL and DSA",["vector, array and deque","list, stack and queue","set and map","unordered_set and unordered_map","Iterators and algorithms","Sorting and searching","Pairs and tuples","Implement common data structures","Time and space complexity"]],
+ ["06 · Professional C++",["File streams","Header/source organisation","CMake basics","Debugging and sanitizers","Unit testing","Concurrency basics","Build a CLI or systems project"]]
+ ]},
+ {id:"java",name:"Java",icon:"☕",desc:"Java fundamentals, OOP, collections, backend foundations and tooling.",phases:[
+ ["01 · Fundamentals",["JDK, JVM and JRE","Install Java and run a program","Variables and primitive types","Type casting","Operators","Input and output","Conditions and switch","Loops and nested loops"]],
+ ["02 · Arrays and methods",["One-dimensional arrays","Multidimensional arrays","Strings and StringBuilder","Methods and parameters","Method overloading","Recursion","Packages and imports"]],
+ ["03 · Object-oriented programming",["Classes and objects","Constructors and this","Encapsulation","Inheritance","Polymorphism","Abstraction and interfaces","Method overriding","Static and final","Enums and records"]],
+ ["04 · Core Java",["Exception handling","Wrapper classes","Generics","Collections Framework","List, Set and Map","Iterators","Lambda expressions","Functional interfaces","Streams API","Optional"]],
+ ["05 · Advanced and ecosystem",["File I/O and NIO","Multithreading","Concurrency utilities","JDBC and SQL","Unit testing with JUnit","Maven or Gradle","JVM memory and garbage collection","Build a REST API with Spring Boot"]]
+ ]},
+ {id:"typescript",name:"TypeScript",icon:"🔹",desc:"Typed JavaScript for maintainable applications and larger codebases.",phases:[
+ ["01 · Foundations",["Why TypeScript and how it compiles","Install TypeScript and configure tsconfig","Type annotations","Primitive and inferred types","Arrays and tuples","Object types","Union and intersection types","Literal types"]],
+ ["02 · Type system",["Type aliases and interfaces","Optional and readonly properties","Enums and alternatives","Function types","Generics","Type narrowing and guards","Discriminated unions"," keyof and typeof","Utility types","Type assertions and unknown"]],
+ ["03 · Practical TypeScript",["Modules and imports","Classes and access modifiers","Typing the DOM","Typing API responses","Async functions and Promises","Error handling","Declaration files","TypeScript with React","Build and test a TypeScript project"]]
+ ]},
+ {id:"sql",name:"SQL",icon:"🗄️",desc:"Query, model and manage relational databases.",phases:[
+ ["01 · Database foundations",["What databases and relational databases are","Tables, rows, columns and data types","Primary and foreign keys","Create and select a database","CREATE TABLE and DROP TABLE","INSERT, UPDATE and DELETE"]],
+ ["02 · Querying data",["SELECT and DISTINCT","WHERE and comparison operators","AND, OR and NOT","ORDER BY and LIMIT","LIKE, IN and BETWEEN","NULL and IS NULL","Aliases"]],
+ ["03 · Aggregation and joins",["COUNT, SUM, AVG, MIN and MAX","GROUP BY","HAVING","INNER JOIN","LEFT and RIGHT JOIN","FULL JOIN and self join","Subqueries"]],
+ ["04 · Database design",["Relationships and cardinality","Normalisation basics","Constraints","Indexes","Views","Transactions and ACID","Common Table Expressions","Window functions","Query plans and optimisation","Connect an application to a database"]]
+ ]},
+ {id:"html",name:"HTML",icon:"🌐",desc:"Semantic structure and accessible web documents.",phases:[
+ ["01 · Foundations",["HTML document structure","Elements and attributes","Headings and paragraphs","Links and images","Lists","Comments and entities"]],
+ ["02 · Forms and content",["Tables","Forms and input types","Labels and validation","Audio and video","Semantic HTML elements","Metadata and SEO basics"]],
+ ["03 · Accessibility and practice",["Accessible names and alt text","Landmarks and document outline","Keyboard navigation basics","Responsive images","HTML validation","Build a multi-page website"]]
+ ]},
+ {id:"css",name:"CSS",icon:"🎨",desc:"Styling, responsive layouts, animation and design systems.",phases:[
+ ["01 · Foundations",["Selectors and specificity","Colors and units","Typography","Box model","Margins, padding and borders","Display and visibility"]],
+ ["02 · Layout",["Positioning","Flexbox","CSS Grid","Overflow and stacking context","Responsive design","Media queries"]],
+ ["03 · Styling systems",["Pseudo-classes and pseudo-elements","Transitions and transforms","Keyframe animations","CSS variables","Modern functions: clamp, min, max","Tailwind CSS fundamentals","Accessibility and reduced motion","Build responsive layouts"]]
+ ]},
+ {id:"bash",name:"Bash",icon:"⌨️",desc:"Linux command line, shell scripting and developer automation.",phases:[
+ ["01 · Command line",["Terminal and shell basics","Navigate with pwd, ls and cd","Create, copy, move and remove files","Read files with cat, less and head","Search with grep and find","Pipes and redirection","Permissions and chmod"]],
+ ["02 · Shell scripting",["Shebang and executable scripts","Variables and quoting","Read user input","Conditions and test expressions","for, while and until loops","Functions","Arguments and exit codes","Environment variables","Command substitution"]],
+ ["03 · Practical automation",["Process management","Text processing with sed and awk","Cron basics","Error handling and set options","Write backup and automation scripts","Use Bash in development workflows"]]
+ ]},
+ {id:"go",name:"Go",icon:"🐹",desc:"Go fundamentals, concurrency, networking and backend services.",phases:[
+ ["01 · Fundamentals",["Install Go and use go run","Variables, constants and types","Functions and multiple returns","Conditions and loops","Arrays and slices","Maps and strings","Structs and methods"]],
+ ["02 · Go concepts",["Pointers","Interfaces","Error handling","Packages and modules","Goroutines","Channels","Select and sync package","Context and cancellation"]],
+ ["03 · Backend development",["File handling and JSON","HTTP server and routing","REST APIs","Database access","Testing and benchmarks","Profiling","Build and deploy a Go service"]]
+ ]},
+ {id:"rust",name:"Rust",icon:"🦀",desc:"Memory-safe systems programming, ownership and concurrency.",phases:[
+ ["01 · Fundamentals",["Install Rust and Cargo","Variables, mutability and shadowing","Data types and functions","Control flow and loops","Ownership","References and borrowing","Slices"]],
+ ["02 · Core language",["Structs and methods","Enums and pattern matching","Option and Result","Error handling","Vectors, strings and hash maps","Modules and visibility","Generics and traits","Lifetimes"]],
+ ["03 · Advanced Rust",["Iterators and closures","Smart pointers","Concurrency","Async Rust basics","Testing and documentation","Cargo workspaces","Build a command-line tool or service"]]
+ ]}
+,
+ {id:"react",name:"React",icon:"⚛️",desc:"Build interactive user interfaces with components, state and hooks.",phases:[
+ ["01 · Foundations",["What React is and when to use it","Create a React app with Vite","JSX syntax and expressions","Components and component composition","Props and reusable components"]],
+ ["02 · Conditions, lists and events",["Conditional rendering","Rendering lists with map()","Keys and stable identity","Handling click and form events","Event handlers and arguments"]],
+ ["03 · State and forms",["useState and state updates","State as a snapshot","Updating objects and arrays in state","Controlled inputs and forms","Lifting state up"]],
+ ["04 · Hooks and component lifecycle",["useEffect and dependencies","Cleanup functions","useRef","useContext and Context API","Custom hooks","Rules of Hooks"]],
+ ["05 · Routing and data",["Client-side routing with React Router","Nested routes and route parameters","Fetching data from APIs","Loading and error states","Working with forms and validation"]],
+ ["06 · Advanced React",["Reducer pattern and useReducer","Memoization: memo, useMemo and useCallback","Portals and refs","Error boundaries","Code splitting and lazy loading","Accessibility and testing"]],
+ ["07 · Projects and deployment",["Build a multi-page React project","Connect a backend API","Environment variables","Production build and deployment"]]
+ ]},
+ {id:"nextjs",name:"Next.js",icon:"▲",desc:"Full-stack React framework for production web applications.",phases:[
+ ["01 · Foundations",["What Next.js solves","Create a Next.js project","App Router and project structure","Pages, layouts and nested routes","Navigation with Link","Static assets and fonts"]],
+ ["02 · Rendering and components",["Server Components","Client Components","When to use use client","Passing props and composing components","Streaming and Suspense"]],
+ ["03 · Routing and data",["Dynamic routes","Route groups and layouts","Loading and error files","Not-found pages","Fetching data on the server","Caching and revalidation"]],
+ ["04 · Backend features",["Route Handlers","HTTP methods and request responses","Server Actions","Form submissions and validation","Cookies and headers"]],
+ ["05 · Database and authentication",["Connect a database","ORM integration","Authentication concepts","Sessions and protected routes","Authorisation and access control"]],
+ ["06 · Production",["Metadata and SEO","Image optimisation","Environment variables","Testing","Build and deployment","Performance and security basics"]]
+ ]},
+ {id:"nodejs",name:"Node.js",icon:"🟢",desc:"JavaScript runtime for backend services, APIs and tooling.",phases:[
+ ["01 · Foundations",["What Node.js is and how it works","Install Node.js and npm","Run scripts and use the REPL","CommonJS and ES modules","package.json and npm scripts"]],
+ ["02 · Core modules",["File system module","Path and URL modules","OS and process modules","Events and EventEmitter","Buffers","Streams"]],
+ ["03 · Asynchronous programming",["Callbacks","Promises","async and await","Event loop","Timers and microtasks","Error handling"]],
+ ["04 · Backend fundamentals",["Create an HTTP server","Handle routes and requests","Request and response headers","JSON APIs","Environment variables","Logging and debugging"]],
+ ["05 · Production development",["Connect a database","Authentication basics","Validation and security","Testing with Node test runner","Performance and monitoring","Deploy a Node.js application"]]
+ ]},
+ {id:"express",name:"Express.js",icon:"🚂",desc:"Minimal Node.js framework for APIs and web servers.",phases:[
+ ["01 · Foundations",["Install Express and create a server","Routing and HTTP methods","Route parameters and query strings","Request and response objects"]],
+ ["02 · Middleware and structure",["Built-in middleware","Custom middleware","Middleware order","Routers and modular structure","Error-handling middleware"]],
+ ["03 · REST API development",["REST resource design","CRUD endpoints","Status codes and response formats","Validation and sanitisation","Pagination, filtering and sorting"]],
+ ["04 · Database and security",["Connect MongoDB or PostgreSQL","Data models and queries","Authentication and authorisation","Password hashing","CORS, rate limiting and security headers"]],
+ ["05 · Testing and deployment",["API testing","Centralised error handling","Logging","Environment configuration","Deploy an Express API"]]
+ ]},
+ {id:"vue",name:"Vue.js",icon:"🟩",desc:"Progressive JavaScript framework for building user interfaces.",phases:[
+ ["01 · Foundations",["Vue setup and Single File Components","Template syntax and expressions","Directives: v-if, v-for and v-model","Reactive state with ref and reactive","Computed properties"]],
+ ["02 · Components",["Props and emits","Slots","Component events","Lifecycle hooks","Provide and inject"]],
+ ["03 · Composition and ecosystem",["Composition API","Composables","Vue Router","Pinia state management","Forms and validation"]],
+ ["04 · Practical development",["API requests","Testing components","Performance and accessibility","Build and deploy a Vue application"]]
+ ]},
+ {id:"angular",name:"Angular",icon:"🅰️",desc:"Component-based framework for large-scale web applications.",phases:[
+ ["01 · Foundations",["Angular CLI and project setup","Components and templates","Template syntax and data binding","Directives and pipes","Signals and reactive state"]],
+ ["02 · Components and services",["Inputs and outputs","Services and dependency injection","Lifecycle hooks","Routing and navigation","Guards and resolvers"]],
+ ["03 · Forms and data",["Template-driven forms","Reactive forms","HTTP client","RxJS and observables","Error handling"]],
+ ["04 · Advanced and production",["Change detection","Standalone components","Testing","Accessibility","Build optimisation and deployment"]]
+ ]},
+ {id:"tailwind",name:"Tailwind CSS",icon:"🌬️",desc:"Utility-first CSS framework for fast, consistent interface styling.",phases:[
+ ["01 · Foundations",["Install and configure Tailwind","Utility-first workflow","Spacing, sizing and typography","Colors, borders and shadows"]],
+ ["02 · Layout and responsive design",["Flexbox utilities","Grid utilities","Responsive breakpoints","Positioning and overflow"]],
+ ["03 · States and customisation",["Hover, focus and active variants","Dark mode","Custom theme and design tokens","Reusable component patterns","Production build and optimisation"]]
+ ]},
+ {id:"django",name:"Django",icon:"🎸",desc:"Python web framework for secure, database-driven applications.",phases:[
+ ["01 · Foundations",["Django installation and project setup","Projects and apps","URL routing","Views and request-response cycle","Templates and static files"]],
+ ["02 · Models and database",["Models and fields","Migrations","Django ORM queries","Relationships and querysets","Admin panel"]],
+ ["03 · Forms and users",["Forms and ModelForms","Validation","Authentication and sessions","Permissions and groups","Security and CSRF"]],
+ ["04 · APIs and deployment",["Django REST Framework basics","Serializers and viewsets","API authentication","Testing","Deployment and production settings"]]
+ ]},
+ {id:"flask",name:"Flask",icon:"🧪",desc:"Lightweight Python framework for web apps and APIs.",phases:[
+ ["01 · Foundations",["Install Flask and create an app","Routes and URL variables","Request and response objects","Templates with Jinja","Static files"]],
+ ["02 · Application structure",["Application factory pattern","Blueprints","Configuration","Error handlers","Forms and validation"]],
+ ["03 · Data and APIs",["Database integration","SQLAlchemy basics","REST API endpoints","Authentication and sessions","File uploads"]],
+ ["04 · Testing and deployment",["Unit and route testing","Logging and debugging","Environment variables","Deploy a Flask app"]]
+ ]},
+ {id:"fastapi",name:"FastAPI",icon:"⚡",desc:"Modern Python framework for typed, high-performance APIs.",phases:[
+ ["01 · Foundations",["Install FastAPI and run a server","Path operations and routing","Path and query parameters","Request bodies with Pydantic","Response models"]],
+ ["02 · API features",["Validation and error responses","Dependency injection","Status codes and headers","File uploads","CORS and middleware"]],
+ ["03 · Async and data",["Async endpoints","Database integration","Authentication and OAuth2 basics","Background tasks","WebSockets"]],
+ ["04 · Testing and deployment",["Automatic OpenAPI documentation","Testing with TestClient","Environment configuration","Deployment and performance"]]
+ ]},
+ {id:"postgresql",name:"PostgreSQL",icon:"🐘",desc:"Relational database fundamentals and advanced SQL.",phases:[
+ ["01 · Foundations",["Install PostgreSQL and use psql","Databases, schemas and tables","Data types and constraints","CREATE, ALTER and DROP","INSERT, SELECT, UPDATE and DELETE"]],
+ ["02 · Querying and relationships",["Filtering and sorting","Aggregate functions and GROUP BY","INNER, LEFT and FULL JOIN","Subqueries and CTEs","Views and materialised views"]],
+ ["03 · Database design",["Primary and foreign keys","One-to-one, one-to-many and many-to-many","Normalisation","Indexes and query plans","Transactions and ACID"]],
+ ["04 · Advanced PostgreSQL",["Window functions","JSON and JSONB","Full-text search","Roles and permissions","Backup, restore and performance tuning"]]
+ ]},
+ {id:"mongodb",name:"MongoDB",icon:"🍃",desc:"Document database fundamentals, queries and aggregation.",phases:[
+ ["01 · Foundations",["Documents, collections and databases","BSON and data modelling","Install MongoDB and use Compass","Insert and find documents","Update and delete documents"]],
+ ["02 · Queries and modelling",["Query filters and projections","Comparison and logical operators","Embedded documents and references","Schema validation","Indexes"]],
+ ["03 · Aggregation and production",["Aggregation pipeline","Lookup and unwind","Transactions","Replication and backups","Security and deployment"]],
+ ["04 · Application integration",["MongoDB drivers","Mongoose schemas and models","CRUD from an application","Validation and error handling"]]
+ ]},
+ {id:"docker",name:"Docker",icon:"🐳",desc:"Containerisation and reproducible development environments.",phases:[
+ ["01 · Foundations",["Containers vs virtual machines","Install Docker and use CLI","Images and containers","Run, stop and remove containers","Ports and environment variables"]],
+ ["02 · Building images",["Dockerfiles","Build context and layers","Volumes and persistent data","Container networking","Docker Compose"]],
+ ["03 · Production workflows",["Multi-stage builds","Registries and image tags","Health checks","Secrets and security basics","Containerise and deploy an application"]]
+ ]},
+ {id:"linux",name:"Linux",icon:"🐧",desc:"Linux command line, system administration and developer workflows.",phases:[
+ ["01 · Command line fundamentals",["Linux distributions and shell","Filesystem hierarchy","pwd, ls, cd and paths","Create, copy, move and delete files","cat, less, head and tail"]],
+ ["02 · Files and processes",["grep, find and pipes","Redirection","Users and groups","Permissions and chmod","Processes and services","Package managers"]],
+ ["03 · Networking and scripting",["SSH and key authentication","Networking commands","Logs and system monitoring","Bash scripting","Cron jobs and automation"]]
+ ]},
+ {id:"git",name:"Git & GitHub",icon:"🐙",desc:"Version control, collaboration and open-source contribution workflow.",phases:[
+ ["01 · Git foundations",["What version control is","Install and configure Git","Initialise and clone repositories","Working tree, staging and commits","git status, add, commit and log"]],
+ ["02 · Branching and collaboration",["Create and switch branches","Merge branches","Resolve merge conflicts","Remote repositories and push/pull","Forks and pull requests"]],
+ ["03 · Open source workflow",["Issues and project boards","Read contribution guidelines","Create a focused branch","Write clear commit messages","Code review and respond to feedback","Rebase, cherry-pick and releases"]]
+ ]},
+ {id:"aws",name:"AWS",icon:"☁️",desc:"Cloud fundamentals and deploying applications on Amazon Web Services.",phases:[
+ ["01 · Cloud foundations",["Cloud computing concepts","Regions and availability zones","IAM users, roles and policies","AWS CLI and console"]],
+ ["02 · Core services",["EC2 compute","S3 object storage","VPC and networking","RDS databases","Lambda and serverless"]],
+ ["03 · Operations and deployment",["CloudWatch monitoring","Load balancing and autoscaling","Security and least privilege","Deployment workflows","Cost management basics"]]
+ ]},
+ {id:"kubernetes",name:"Kubernetes",icon:"☸️",desc:"Container orchestration and cloud-native application operations.",phases:[
+ ["01 · Foundations",["Why container orchestration","Cluster architecture","Pods and namespaces","Deployments and ReplicaSets","Services"]],
+ ["02 · Configuration and storage",["ConfigMaps and Secrets","Volumes and persistent volumes","Probes and health checks","Ingress and networking"]],
+ ["03 · Operations",["Scaling and rolling updates","Helm basics","Logs and troubleshooting","Resource requests and limits","Security and deployment practices"]]
+ ]},
+ {id:"php",name:"PHP",icon:"🐘",desc:"Server-side programming and web application development.",phases:[
+ ["01 · Fundamentals",["PHP setup and syntax","Variables and data types","Conditions and loops","Arrays and strings","Functions and scope"]],
+ ["02 · Web programming",["Forms and request methods","Superglobals","Sessions and cookies","File handling","Object-oriented PHP"]],
+ ["03 · Backend development",["Composer and packages","PDO and database access","Error and exception handling","REST APIs","Authentication and security","Testing and deployment"]]
+ ]},
+ {id:"ruby",name:"Ruby",icon:"💎",desc:"Ruby language fundamentals and web development foundations.",phases:[
+ ["01 · Fundamentals",["Ruby setup and syntax","Variables and data types","Conditions and loops","Strings, arrays and hashes","Methods and blocks"]],
+ ["02 · Object-oriented Ruby",["Classes and objects","Modules and mixins","Inheritance","Exceptions and file handling","Iterators and enumerables"]],
+ ["03 · Ecosystem",["Gems and Bundler","Testing with RSpec","HTTP and database basics","Ruby on Rails introduction"]]
+ ]},
+ {id:"swift",name:"Swift",icon:"🍎",desc:"Swift programming and Apple platform development foundations.",phases:[
+ ["01 · Fundamentals",["Swift setup and syntax","Variables, constants and types","Conditions and loops","Functions and closures","Optionals"]],
+ ["02 · Language features",["Arrays, dictionaries and sets","Structs, classes and enums","Protocols and extensions","Generics","Error handling"]],
+ ["03 · App development",["Concurrency with async/await","SwiftUI foundations","Navigation and state","Networking and persistence","Testing and app deployment"]]
+ ]},
+ {id:"kotlin",name:"Kotlin",icon:"🟪",desc:"Modern Kotlin programming for Android and backend development.",phases:[
+ ["01 · Fundamentals",["Kotlin setup and syntax","Variables and types","Conditions and loops","Functions and lambdas","Null safety"]],
+ ["02 · Core language",["Collections","Classes, objects and data classes","Inheritance and interfaces","Extension functions","Generics and sealed classes"]],
+ ["03 · Asynchronous and ecosystem",["Coroutines and flows","Exception handling","Testing","Android or backend development basics"]]
+ ]},
+ {id:"dart",name:"Dart",icon:"🎯",desc:"Dart language foundations for Flutter and cross-platform apps.",phases:[
+ ["01 · Fundamentals",["Dart setup and syntax","Variables and types","Conditions and loops","Functions and parameters","Collections and strings"]],
+ ["02 · Object-oriented Dart",["Classes and constructors","Inheritance and mixins","Abstract classes and interfaces","Generics","Null safety"]],
+ ["03 · Async and Flutter",["Futures and async/await","Streams","Packages and pub","Flutter widgets introduction","State and navigation basics"]]
+ ]},
+ {id:"r",name:"R",icon:"📊",desc:"R programming for statistics, data analysis and visualisation.",phases:[
+ ["01 · Fundamentals",["R and RStudio setup","Variables and data types","Vectors and factors","Conditions and loops","Functions"]],
+ ["02 · Data structures",["Matrices and arrays","Lists and data frames","Indexing and subsetting","Import and export data"]],
+ ["03 · Analysis and visualisation",["Data manipulation","ggplot2 visualisation","Descriptive statistics","Statistical modelling basics","R Markdown and reproducible analysis"]]
+ ]},
+ {id:"numpy",name:"NumPy",icon:"🔢",desc:"Numerical computing and array operations in Python.",phases:[
+ ["01 · Foundations",["NumPy installation and arrays","Array dimensions and shapes","Data types and indexing","Slicing and boolean masks"]],
+ ["02 · Array operations",["Reshaping and joining","Vectorisation and broadcasting","Aggregation and axis operations","Random number generation","Linear algebra basics"]]
+ ]},
+ {id:"pandas",name:"Pandas",icon:"🐼",desc:"Data manipulation and analysis with Python DataFrames.",phases:[
+ ["01 · Foundations",["Series and DataFrames","Read CSV, Excel and JSON","Inspect and select data","Filtering and sorting"]],
+ ["02 · Data cleaning",["Missing values","Duplicates and data types","String and datetime operations","Apply and transform"]],
+ ["03 · Analysis",["GroupBy and aggregation","Merge, join and concatenate","Pivot tables","Export cleaned data"]]
+ ]},
+ {id:"pytorch",name:"PyTorch",icon:"🔥",desc:"Deep learning framework for tensor computation and neural networks.",phases:[
+ ["01 · Foundations",["Tensors and tensor operations","Shapes, indexing and broadcasting","Autograd and gradients","CPU and GPU devices"]],
+ ["02 · Model building",["Datasets and DataLoaders","Build neural network modules","Loss functions and optimisers","Training and evaluation loops","Save and load models"]],
+ ["03 · Practical deep learning",["Computer vision basics","Transfer learning","Experiment tracking","Model inference and deployment"]]
+ ]},
+ {id:"tensorflow",name:"TensorFlow & Keras",icon:"🧠",desc:"Deep learning and model training ecosystem.",phases:[
+ ["01 · Foundations",["Tensors and operations","Keras Sequential and Functional APIs","Layers, activations and losses","Compile and train models"]],
+ ["02 · Model workflows",["Data pipelines","Validation and evaluation","Callbacks and checkpoints","Save and load models"]],
+ ["03 · Practical applications",["Image classification","Text and sequence models","Transfer learning","Deployment basics"]]
+ ]},
+ {id:"figma",name:"Figma",icon:"🎨",desc:"Interface design, prototyping and collaborative design systems.",phases:[
+ ["01 · Foundations",["Frames, layers and shapes","Text, colour and typography","Constraints and auto layout","Components and variants"]],
+ ["02 · Prototyping",["Interactive components","Prototype flows and transitions","Responsive design concepts","Design handoff and inspection"]],
+ ["03 · Design systems",["Styles and variables","Reusable component libraries","Accessibility checks","Collaborative workflow"]]
+ ]}
+
+];
+
+const STORAGE_KEY="codetrack-progress-v1";
+
+const CATEGORY_ORDER = ["Programming Languages","Frontend","Backend","Databases","DevOps & Cloud","Data & AI","Design"];
+const CATEGORY_BY_ID = {
+ python:"Programming Languages",javascript:"Programming Languages",c:"Programming Languages",cpp:"Programming Languages",java:"Programming Languages",typescript:"Programming Languages",go:"Programming Languages",rust:"Programming Languages",php:"Programming Languages",ruby:"Programming Languages",swift:"Programming Languages",kotlin:"Programming Languages",dart:"Programming Languages",r:"Programming Languages",bash:"Programming Languages",
+ html:"Frontend",css:"Frontend",react:"Frontend",nextjs:"Frontend",vue:"Frontend",angular:"Frontend",tailwind:"Frontend",
+ nodejs:"Backend",express:"Backend",django:"Backend",flask:"Backend",fastapi:"Backend",graphql:"Backend",rest:"Backend",springboot:"Backend",aspnetcore:"Backend",laravel:"Backend",
+ sql:"Databases",postgresql:"Databases",mysql:"Databases",mongodb:"Databases",redis:"Databases",sqlite:"Databases",prisma:"Databases",
+ git:"DevOps & Cloud",linux:"DevOps & Cloud",docker:"DevOps & Cloud",kubernetes:"DevOps & Cloud",aws:"DevOps & Cloud",azure:"DevOps & Cloud",gcp:"DevOps & Cloud",terraform:"DevOps & Cloud",cicd:"DevOps & Cloud",networking:"DevOps & Cloud",powershell:"DevOps & Cloud",
+ numpy:"Data & AI",pandas:"Data & AI",matplotlib:"Data & AI",sklearn:"Data & AI",pytorch:"Data & AI",tensorflow:"Data & AI",jupyter:"Data & AI",
+ figma:"Design"
+};
+function categoryOf(roadmap){return CATEGORY_BY_ID[roadmap.id] || "Other";}
+
+let progress=loadProgress();
+let current="all";
+let searchTerm="";
+function loadProgress(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||{};}catch{return {};}}
+function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(progress));updateStats();showToast("Progress saved on this device");}
+function allTopics(){return roadmaps.flatMap(r=>r.phases.flatMap(p=>p[1].map(t=>({id:r.id,topic:t}))));}
+function isDone(id,topic){return !!progress[id+"::"+topic];}
+function counts(roadmap){let topics=roadmap.phases.flatMap(p=>p[1]);let done=topics.filter(t=>isDone(roadmap.id,t)).length;return {done,total:topics.length,pct:topics.length?Math.round(done/topics.length*100):0};}
+function updateStats(){
+ let all=allTopics(),done=all.filter(x=>isDone(x.id,x.topic)).length;
+ document.getElementById("overallPct").textContent=Math.round(done/(all.length||1)*100)+"%";
+ document.getElementById("overallBar").style.width=(done/(all.length||1)*100)+"%";
+ document.getElementById("completedCount").textContent=done+" / "+all.length;
+ let r=roadmaps.find(x=>x.id===current);
+ if(r){let c=counts(r);document.getElementById("languagePct").textContent=c.pct+"%";document.getElementById("languageCount").textContent=c.done+" of "+c.total+" topics completed";}
+ else{document.getElementById("languagePct").textContent="—";document.getElementById("languageCount").textContent="Select a roadmap";}
+}
+function renderNav(){
+ let el=document.getElementById("navlist");
+ let all=allTopics(),allDone=all.filter(x=>isDone(x.id,x.topic)).length;
+ let html=`<button class="nav ${current==="all"?"active":""}" data-id="all"><span class="emoji">✦</span>All roadmaps<span class="count">${allDone}/${all.length}</span></button>`;
+ CATEGORY_ORDER.forEach(category=>{
+  let group=roadmaps.filter(r=>categoryOf(r)===category);
+  if(!group.length)return;
+  html+=`<div class="nav-group"><div class="nav-category">${category}</div>`;
+  group.forEach(r=>{
+   let c=counts(r);
+   html+=`<button class="nav ${current===r.id?"active":""}" data-id="${r.id}"><span class="emoji">${r.icon}</span>${r.name}<span class="count">${c.done}/${c.total}</span></button>`;
+  });
+  html+=`</div>`;
+ });
+ let other=roadmaps.filter(r=>!CATEGORY_ORDER.includes(categoryOf(r)));
+ if(other.length){
+  html+=`<div class="nav-group"><div class="nav-category">Other</div>`;
+  other.forEach(r=>{let c=counts(r);html+=`<button class="nav ${current===r.id?"active":""}" data-id="${r.id}"><span class="emoji">${r.icon}</span>${r.name}<span class="count">${c.done}/${c.total}</span></button>`});
+  html+=`</div>`;
+ }
+ el.innerHTML=html;
+ el.querySelectorAll("button[data-id]").forEach(b=>b.addEventListener("click",()=>{
+  current=b.dataset.id;searchTerm="";document.getElementById("search").value="";render();
+ }));
+}
+function render(){
+ renderNav();updateStats();
+ let r=roadmaps.find(x=>x.id===current);
+ document.getElementById("pageTitle").textContent=r?r.name+" roadmap":"Your programming journey";
+ document.getElementById("pageSub").textContent=r?r.desc:"Track your progress across programming languages and developer skills.";
+ document.getElementById("roadmapTitle").textContent=r?r.icon+" "+r.name:"All learning roadmaps";
+ document.getElementById("roadmapDesc").textContent=r?"Mark a topic when you can use it independently.":"Choose a roadmap from the sidebar to see its topics.";
+ let list=r?[r]:roadmaps;
+ let out="";
+ list.forEach(lang=>{
+  let c=counts(lang);
+  if(current==="all")out+=`<div class="content-head"><div><div class="eyebrow">${categoryOf(lang)}</div><h2>${lang.icon} ${lang.name}</h2><div class="muted">${c.done}/${c.total} completed · ${c.pct}%</div></div></div>`;
+  lang.phases.forEach((phase,index)=>{
+   let topics=phase[1].filter(t=>t.toLowerCase().includes(searchTerm));
+   if(!topics.length)return;
+   let done=topics.filter(t=>isDone(lang.id,t)).length;
+   let phaseComplete=topics.length>0 && done===topics.length;
+   out+=`<details class="phase" ${searchTerm||index===0?"open":""}><summary class="phase-head"><input class="phase-check" type="checkbox" aria-label="Mark ${escapeAttr(phase[0])} complete" data-phase="${escapeAttr(lang.id+"::"+index)}" ${phaseComplete?"checked":""}><span class="chev">›</span><span class="phase-title">${phase[0]}</span><span class="phase-meta">${done}/${topics.length} done</span></summary><div class="topic-list">`;
+   topics.forEach((topic,i)=>{
+    let key=lang.id+"::"+topic,checked=isDone(lang.id,topic);
+    out+=`<div class="topic ${checked?"done":""}"><input class="topic-check" type="checkbox" id="${escapeAttr(key)}" data-key="${escapeAttr(key)}" ${checked?"checked":""}><label for="${escapeAttr(key)}">${escapeHtml(topic)}</label></div>`;
+   });
+   out+="</div></details>";
+  });
+ });
+ document.getElementById("roadmap").innerHTML=out||'<div class="empty">No topics match your search.</div>';
+ document.querySelectorAll("#roadmap input.topic-check").forEach(input=>input.addEventListener("change",e=>{
+  progress[e.target.dataset.key]=e.target.checked;save();render();
+ }));
+ document.querySelectorAll("#roadmap .phase-check").forEach(input=>{
+  input.addEventListener("click",e=>e.stopPropagation());
+  input.addEventListener("change",e=>{
+   const [langId,phaseIndex]=e.target.dataset.phase.split("::");
+   const lang=roadmaps.find(x=>x.id===langId), phase=lang.phases[Number(phaseIndex)];
+   phase[1].forEach(topic=>progress[langId+"::"+topic]=e.target.checked);
+   save();render();
+  });
+ });
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function escapeAttr(s){return escapeHtml(s);}
+let toastTimer;
+function showToast(msg){let t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),1600);}
+document.getElementById("search").addEventListener("input",e=>{searchTerm=e.target.value.trim().toLowerCase();render();document.getElementById("search").focus();});
+document.getElementById("expandBtn").onclick=()=>document.querySelectorAll("details.phase").forEach(d=>d.open=true);
+document.getElementById("collapseBtn").onclick=()=>document.querySelectorAll("details.phase").forEach(d=>d.open=false);
+document.getElementById("exportBtn").onclick=()=>{
+ let blob=new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),progress},null,2)],{type:"application/json"});
+ let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="codetrack-progress.json";a.click();URL.revokeObjectURL(a.href);showToast("Progress exported");
+};
+document.getElementById("importBtn").onclick=()=>document.getElementById("importFile").click();
+document.getElementById("importFile").onchange=async e=>{
+ let file=e.target.files[0];if(!file)return;
+ try{let data=JSON.parse(await file.text());let incoming=data.progress||data;if(typeof incoming!=="object"||Array.isArray(incoming))throw Error();progress={...progress,...incoming};localStorage.setItem(STORAGE_KEY,JSON.stringify(progress));render();showToast("Progress imported");}
+ catch{alert("That file doesn't look like a CodeTrack progress backup.");}
+ e.target.value="";
+};
+render();
+</script>
+</body>
+</html>
